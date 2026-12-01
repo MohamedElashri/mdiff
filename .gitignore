@@ -16,3 +16,5 @@ release-notes.txt
 
 # Python test caches
 __pycache__/
+
+/build-meson/

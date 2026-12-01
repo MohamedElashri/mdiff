@@ -60,17 +60,25 @@ Saved feedback and drafts are independent of temporary PR/MR checkouts. Edited c
 
 ## Build
 
-Requires Node.js 26, Rust 1.99, and [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+Requires Meson 1.3+, Ninja, Node.js 26, Rust 1.99, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
-make setup
-make dev              # native app with live reload
-make build            # desktop packages
-make check            # lint, types, tests, and frontend build
-make help             # all commands
+meson setup build-meson
+meson compile -C build-meson setup    # install locked JavaScript dependencies
+meson compile -C build-meson
+meson test -C build-meson --print-errorlogs
 ```
 
-Use `make build-debug` for a debug app, or `make build TARGET=x86_64-apple-darwin BUNDLES=app` for a specific installed Rust target. Signed packages use `make build-signed` with the updater signing environment variables; publishing remains tag-driven in GitHub Actions.
+Use the `dev` target for native live reload, `frontend` for a web-only build,
+or `bundle` for local desktop packages. The default build writes the
+executable to `build-meson/cargo-target/release/` and the web assets to
+`build-meson/frontend/`. Use `-Dbuildtype=debug` to retain full debug symbols.
+The Rust workspace and standalone engine use the same Cargo output directory.
+
+GNU Make provides the aggregate lint checks and release options. Use
+`make build TARGET=x86_64-apple-darwin BUNDLES=app` for a specific installed Rust
+target. Signed packages use `make build-signed` with the updater signing
+environment variables. Publishing remains tag-driven in GitHub Actions.
 
 ## Support
 
