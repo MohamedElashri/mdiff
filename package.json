@@ -57,7 +57,7 @@
     "prettier": "^3.9.10",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0",
-    "vite": "^8.3.5"
+    "vite": "^8.4.4"
   },
   "license": "GPL-3.0-only",
   "description": "Native code review for macOS and Linux",
